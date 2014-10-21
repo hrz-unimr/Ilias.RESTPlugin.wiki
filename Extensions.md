@@ -11,7 +11,7 @@ The procedure of installing an extension is simple. Copy the folder <extension_n
 ### The anatomy of an extension
 An extension consists of two parts: a controller and a model.  A controller defines REST endpoints and for each rest endpoint the controller is responsible to process an incoming request, prepare and send an answer to the client. In order to enable reusable and testable code, the business logic is bundled as much as possible in model classes.
 
-![](https://cloud.githubusercontent.com/assets/7113474/3642703/21e810b0-10c6-11e4-8e73-ec2489999d35.PNG)
+![](https://cloud.githubusercontent.com/assets/7113474/4717610/cfbe4694-5916-11e4-9908-9dc2ace4751e.PNG)
 
 Thus a controller invokes one or multiple model methods to combine, evaluate and transforming the resulting data into an output format, which by default is json. Models often encapsulate database access or code involving ILIAS objects.
 
@@ -54,7 +54,7 @@ This structure allows for dealing with following two scenarios (see diagram):
 
 2. If extensions A and B are located at different installations, then extension A can make use of the functionality of extension B  only through the provided endpoints defined by extension B ,i.e. by an API call.
 
-![](https://cloud.githubusercontent.com/assets/7113474/3655208/5b6981c4-1176-11e4-861f-20cb17481950.PNG)
+![](https://cloud.githubusercontent.com/assets/7113474/4717612/d257af9e-5916-11e4-934e-6ac07c804ff9.PNG)
 
 #### Examples
 Example for scenario 1: Reusing the code from another extension model, e.g. to provide more functionality. 
