@@ -13,6 +13,7 @@ This demo application requires a valid api_key and secret in order to generate c
 
 ###Examples
 
+**Retrieve an OAuth 2.0 Access Token**
     curl -X POST http://localhost/restplugin.php/v1/oauth2/token -d "grant_type=password&api_key=apollon&username=root&password=homer"
     > {  
     >    "access_token":"<TOKEN>",
@@ -21,6 +22,7 @@ This demo application requires a valid api_key and secret in order to generate c
     >    "scope":null
     > }
     
+**Use your OAuth 2.0 Access Token**
     curl -H "Authorization: Bearer <TOKEN>" http://localhost/restplugin.php/dev/hello
     > {  
     >    "status":"success",
