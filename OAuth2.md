@@ -7,9 +7,7 @@ The built-in OAuth2 component of the plugin plays an important role for authoriz
 
 ###Demo
 An OAuth2 demo showcasing all available methods for gaining a bearer token can be found under
-*${REST_PLUGIN_DIR}*/apps/html5/demos/oauth2demo/start.php
-
-This demo application requires a valid api_key and secret in order to generate correct HTTP-Requests that talk to the plugins OAuth-REST-API. This settings can be changed via the *config.ini.php* inside the same directory.
+*${REST_PLUGIN_DIR}*/apps/html5/demos/oauth2demo/start.php .
 
 ###Examples
 
