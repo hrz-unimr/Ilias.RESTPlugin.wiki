@@ -6,10 +6,10 @@ Gateways
 
 
 ```php
-     // Main plugin directory  
+     // Main plugin directory.
   ── Customizing\global\plugins\Services\UIComponent\UserInterfaceHook\REST 
     │   // Contains web-applications that are independent of ILIAS and use
-    │   // the plugins REST-Interface  
+    │   // the plugins REST-Interface.
     ├── apps 
     │   │   // The admin-panel application that controls plugin settings 
     |   |   // by using its own REST-Interface.
@@ -19,28 +19,34 @@ Gateways
     │   │   // Bootstrap.css, normalize.css, html5-poilerplates, etc.
     │   └── admin 
     │   │   // Demo-application that showcases how to implement all OAuth2 
-    |   |   // authentification methods 
+    |   |   // authentification methods .
     │   └── oauth2demo 
     │
-    │   // Contains some tools that can be used for development
+    │   // Contains some tools that can be used for development.
     ├── tools 
     │   │   // Contains a script that initializes ILIAS and allows easy 
-    │   │   // access to most ILIAS features
+    │   │   // access to most ILIAS features.
     │   └── dev 
     │   │   // Contains the IPython shell that can be used to access 
-    │   │   // ILIAS directly
+    │   │   // ILIAS directly.
     │   └── ilias-shell 
     │
     │   // Contains the main REST logic. Handles all routes, models and
-    │   // optionally views
+    │   // optionally views.
     ├── RESTController 
-    │   │   // 
+    │   │   // All RESTPlugin extensions should be placed inside this folder
+    │   │   // following a certain sub-folder structure.
     │   └── extensions
-    │   │   │   // 
+    │   │   │   // Each extension should be inside its own sub-folder,
+    │   │   |   // preferably using a unique, descriptive name.
     │   │   └── <Extension-Name>
-    │   │   │   │   // 
+    │   │   │   │   // Extension models should go into this folder, 
+    │   │   │   │   // See "Extensions" (Wiki) for details.
+    │   │   │   │   // In short Models should include all logic.
     │   │   │   └── models
-    │   │   │   │   // 
+    │   │   │   │   // Extension routes should go into this folder, 
+    │   │   │   │   // See "Extensions" (Wiki) for details.
+    │   │   │   │   // In short Routes should use models to build responses.
     │   │   │   └── routes
     │   │   │   │   // 
     │   │   │   └── [views]
@@ -62,28 +68,28 @@ Gateways
     │   │   // 
     │   └── app.php
     │ 
-    │   // Contains the ILIAS-Plugin's classes 
+    │   // Contains the ILIAS-Plugin's classes.
     │   // (required by ILIAS plugin infastructure)
     ├── classes 
     │   │   // Used to handle and display the config UI inside ILIAS. This 
     │   │   // just start the admin-panel app.
     │   └── class.ilRESTConfigGUI.php
-    │   │   // Stores plugin name is required by ILIAS
+    │   │   // Stores plugin name is required by ILIAS.
     │   └── class.ilRESTPlugin.php 
-    │   │   // Unused, but required by ILIAS since the plugin acts as an UIHook
+    │   │   // Unused, but required by ILIAS since the plugin acts as an UIHook.
     │   └── class.ilRESTUIHookGUI.php 
     │
-    │   // Stores all localized strings for the ILIAS-Plugin
+    │   // Stores all localized strings for the ILIAS-Plugin.
     ├── lang 
-    │   │   // Language file for a specific language-CODE
+    │   │   // Language file for a specific language-CODE.
     │   └── ilias_<CODE>.lang 
     │
-    │   // ILIAS database update files need to be stored here
+    │   // ILIAS database update files need to be stored here.
     ├── sql 
-    │   │   // This will be executed when installing/upgrading the plugin
+    │   │   // This will be executed when installing/upgrading the plugin.
     │   └── dbupdate.php 
     │
     │   // Used by ILIAS to detect plugin data such as version, name and
-    │   // ILIAS version requirements
+    │   // ILIAS version requirements.
     └── plugin.php 
 ```
