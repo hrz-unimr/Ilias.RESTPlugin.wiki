@@ -8,7 +8,8 @@ Gateways
 ```php
      // Main plugin directory  
   ── Customizing\global\plugins\Services\UIComponent\UserInterfaceHook\REST 
-    │   // Contains web-applications that are independent of ILIAS and use the plugins REST-Interface  
+    │   // Contains web-applications that are independent of ILIAS and use
+    │   // the plugins REST-Interface  
     ├── apps 
     │   │   // The admin-panel application that controls plugin settings by using its own REST-Interface
     │   └── admin 
