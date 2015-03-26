@@ -2,10 +2,16 @@
 
 This plugin structure can be divided into certain logic segments:
 * The RESTController (everything inside the RESTController folder) that handels all REST logic, 
-such as managing routes, fetching data from ILIAS, handling authentification using tokens, interpreting REST calls and generating REST responses.
+such as managing routes, fetching data from ILIAS, handling authentification using tokens, interpreting REST calls and generating REST responses.  
+  The RESTController itself can also be devided into further logic segments:
+  * Core routes (core folder) that are required for the admin-panel, authorisation and authentification.
+  * The RESTController can be extended using extensions (extensions folder).
+  * Common code (libs folder) that is useful for multiple routes/extensions.
 * The ILIAS Plugin (plugin.php, sql-, lang- and classes-folders) that allows the RESTController to be managed from inside of ILIAS.
 This mainly includes access to the admin-panel application and allowing the plugin to be disabled via ILIAS.
 * The gateway(s) (gateways folder, especially gatesways/restplugin.php) that initialize ILIAS and load the RESTController application (RESTController/app.php), thus allowing a client to  make REST calls via this gateway.
+* Applications using the REST interface (everything inside the apps folder). This includes the admin-panel which is build via HTML5, jQuery, AngularJS and certain other libraries to manage client access-rights (API-Keys, secrets, authentification methods, route permissions) for the RESTPlugin.  
+  Furthermore it contains a demo application showcasing all possible methods to gain access-tokens required to access certain routes.
 * Some development tools (tools folder) allow easy "under the hood" access to ILIAS and the plugin itself.
 
 ##Folder Structure
