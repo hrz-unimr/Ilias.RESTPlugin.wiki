@@ -12,7 +12,11 @@ Gateways
     │   // the plugins REST-Interface  
     ├── apps 
     │   │   // The admin-panel application that controls plugin settings 
-    |   |   // by using its own REST-Interface
+    |   |   // by using its own REST-Interface.
+    │   │   // The admin-panel uses various JavaScript and CSS libraries to
+    │   │   // improve quality and to prevent reinventing the wheel.
+    │   │   // Libs: AngularJS & Plugins, jQuery, LESS, Modernizr, Animate.css
+    │   │   // Bootstrap.css, normalize.css, html5-poilerplates, etc.
     │   └── admin 
     │   │   // Demo-application that showcases how to implement all OAuth2 
     |   |   // authentification methods 
