@@ -2,3 +2,4 @@
 ### [Install](Installation)
 ### [Extensions](Extensions)
 ### [OAuth2](OAuth2)
+### [Plugin-Overview](Plugin-Structure)
