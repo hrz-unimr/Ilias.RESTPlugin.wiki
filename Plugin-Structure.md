@@ -11,19 +11,24 @@ Gateways
     │   // Contains web-applications that are independent of ILIAS and use
     │   // the plugins REST-Interface  
     ├── apps 
-    │   │   // The admin-panel application that controls plugin settings by using its own REST-Interface
+    │   │   // The admin-panel application that controls plugin settings 
+    |   |   // by using its own REST-Interface
     │   └── admin 
-    │   │   // Demo-application that showcases how to implement all OAuth2 authentification methods 
+    │   │   // Demo-application that showcases how to implement all OAuth2 
+    |   |   // authentification methods 
     │   └── oauth2demo 
     │
     │   // Contains some tools that can be used for development
     ├── tools 
-    │   │   // Contains a script that initializes ILIAS and allows easy access to most ILIAS features
+    │   │   // Contains a script that initializes ILIAS and allows easy 
+    │   │   // access to most ILIAS features
     │   └── dev 
-    │   │   // Contains the IPython shell that can be used to access ILIAS directly
+    │   │   // Contains the IPython shell that can be used to access 
+    │   │   // ILIAS directly
     │   └── ilias-shell 
     │
-    │   // Contains the main REST logic. Handles all routes, models and optionally views
+    │   // Contains the main REST logic. Handles all routes, models and
+    │   // optionally views
     ├── RESTController 
     │   │   // 
     │   └── extensions
@@ -53,9 +58,11 @@ Gateways
     │   │   // 
     │   └── app.php
     │ 
-    │   // Contains the ILIAS-Plugin's classes (required by ILIAS plugin infastructure)
+    │   // Contains the ILIAS-Plugin's classes 
+    │   // (required by ILIAS plugin infastructure)
     ├── classes 
-    │   │   // Used to handle and display the config UI inside ILIAS. This just start the admin-panel app.
+    │   │   // Used to handle and display the config UI inside ILIAS. This 
+    │   │   // just start the admin-panel app.
     │   └── class.ilRESTConfigGUI.php
     │   │   // Stores plugin name is required by ILIAS
     │   └── class.ilRESTPlugin.php 
