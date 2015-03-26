@@ -48,24 +48,35 @@ Gateways
     │   │   │   │   // See "Extensions" (Wiki) for details.
     │   │   │   │   // In short Routes should use models to build responses.
     │   │   │   └── routes
-    │   │   │   │   // 
+    │   │   │   │   // [Optional] If your route requires to render HTML
+    │   │   │   │   // instead of create a REST response, templates should
+    │   │   │   │   // be places inside this folder and "rendered" using
+    │   │   │   │   // the Slim-Framework via \Slim\Views.
     │   │   │   └── [views]
-    │   │   │   │   // 
+    │   │   │   │   // A short desciption of the extension (using github
+    │   │   │   │   // markdown wiki-language)
     │   │   │   └── readme.md
-    │   │   │   │   // 
+    │   │   │   │   // A full human-readable API documentation, preferably
+    │   │   │   │   // directly generated from your Routes using JAVADOC
+    │   │   │   │   // and doxygen.
     │   │   │   └── apidoc.html
     │   |   |
     │   │   └── ...
     │   │
-    │   |   
+    │   |   // Ths folder contains all core extensions, eg. those required 
+    │   │   // by the admin-panel.
     │   └── core
     │   │   └── ...
     │   |
-    │   │   // 
+    │   │   // Common code shared by all (core) extensions. This includes
+    │   │   // stuff like token generation, authentification and unified
+    │   │   // response- and request code, ILIAS integration via Login 
+    │   │   // and SOAP.
     │   └── libs
-    │   │   // 
+    │   │   // Integrated (and slightly modified) Slim-Framework
     │   └── Slim
-    │   │   // 
+    │   │   // Slim-Framework application that manages all routes, enables
+    │   │   // debugging and provides views, etc.
     │   └── app.php
     │ 
     │   // Contains the ILIAS-Plugin's classes.
