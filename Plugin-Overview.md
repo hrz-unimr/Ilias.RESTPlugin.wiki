@@ -16,7 +16,6 @@ This mainly includes access to the *admin-panel* application and allowing the pl
 
 ##Folder Structure
 
-Below a more detailed folder structure is given:
 ```php
      // Main plugin directory.
   ── Customizing\global\plugins\Services\UIComponent\UserInterfaceHook\REST 
