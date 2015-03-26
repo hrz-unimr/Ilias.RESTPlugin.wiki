@@ -1,9 +1,15 @@
+##Basic Overview
+
+This repository can be divided into certain distinct blocks that are more (or less) indipendent of each other.
+
+This include the 
 Apps
 Tools
 Plugin
 RESTController
 Gateways
 
+##Folder Structure
 
 ```php
      // Main plugin directory.
