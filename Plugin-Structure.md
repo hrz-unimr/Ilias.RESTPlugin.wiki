@@ -79,6 +79,7 @@ Gateways
     │   │   // This will be executed when installing/upgrading the plugin
     │   └── dbupdate.php 
     │
-    │   // Used by ILIAS to detect plugin data such as version, name and ILIAS version requirements
+    │   // Used by ILIAS to detect plugin data such as version, name and
+    │   // ILIAS version requirements
     └── plugin.php 
 ```
