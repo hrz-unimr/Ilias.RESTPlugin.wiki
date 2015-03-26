@@ -2,8 +2,7 @@
 
 This plugin structure can be divided into certain logic segments:
 * The *RESTController* (everything inside the RESTController folder) that handels all REST logic, 
-such as managing routes, fetching data from ILIAS, handling authentification using tokens, interpreting REST calls and generating REST responses.  
-  The *RESTController* itself can also be devided into further logic segments:
+such as managing routes, fetching data from ILIAS, handling authentification using tokens, interpreting REST calls and generating REST responses. The *RESTController* itself can also be devided into further logic segments:
   * Core routes (core folder) that are required for the admin-panel, authorisation and authentification.
   * The RESTController can be extended using extensions (extensions folder).
   * Common code (libs folder) that is useful for multiple routes/extensions.
