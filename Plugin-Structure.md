@@ -28,7 +28,7 @@ This mainly includes access to the *admin-panel* application and allowing the pl
     │   │   // improve quality and to prevent reinventing the wheel.
     │   │   // Libs: AngularJS & Plugins, jQuery, LESS, Modernizr, Animate.css
     │   │   // Bootstrap.css, normalize.css, html5-poilerplates, etc.
-    │   └── admin 
+    │   ├── admin 
     │   │   // Demo-application that showcases how to implement all OAuth2 
     |   |   // authentification methods .
     │   └── oauth2demo 
@@ -37,7 +37,7 @@ This mainly includes access to the *admin-panel* application and allowing the pl
     ├── tools 
     │   │   // Contains a script that initializes ILIAS and allows easy 
     │   │   // access to most ILIAS features.
-    │   └── dev 
+    │   ├── dev 
     │   │   // Contains the IPython shell that can be used to access 
     │   │   // ILIAS directly.
     │   └── ilias-shell 
@@ -47,26 +47,26 @@ This mainly includes access to the *admin-panel* application and allowing the pl
     ├── RESTController 
     │   │   // All RESTPlugin extensions should be placed inside this folder
     │   │   // following a certain sub-folder structure.
-    │   └── extensions
+    │   ├── extensions
     │   │   │   // Each extension should be inside its own sub-folder,
     │   │   |   // preferably using a unique, descriptive name.
-    │   │   └── <Extension-Name>
+    │   │   ├── <Extension-Name>
     │   │   │   │   // Extension models should go into this folder, 
     │   │   │   │   // See "Extensions" (Wiki) for details.
     │   │   │   │   // In short Models should include all logic.
-    │   │   │   └── models
+    │   │   │   ├── models
     │   │   │   │   // Extension routes should go into this folder, 
     │   │   │   │   // See "Extensions" (Wiki) for details.
     │   │   │   │   // In short Routes should use models to build responses.
-    │   │   │   └── routes
+    │   │   │   ├── routes
     │   │   │   │   // [Optional] If your route requires to render HTML
     │   │   │   │   // instead of create a REST response, templates should
     │   │   │   │   // be places inside this folder and "rendered" using
     │   │   │   │   // the Slim-Framework via \Slim\Views.
-    │   │   │   └── [views]
+    │   │   │   ├── [views]
     │   │   │   │   // A short desciption of the extension (using github
     │   │   │   │   // markdown wiki-language)
-    │   │   │   └── readme.md
+    │   │   │   ├── readme.md
     │   │   │   │   // A full human-readable API documentation, preferably
     │   │   │   │   // directly generated from your Routes using JAVADOC
     │   │   │   │   // and doxygen.
@@ -76,16 +76,16 @@ This mainly includes access to the *admin-panel* application and allowing the pl
     │   │
     │   |   // Ths folder contains all core extensions, eg. those required 
     │   │   // by the admin-panel.
-    │   └── core
+    │   ├── core
     │   │   └── ...
     │   |
     │   │   // Common code shared by all (core) extensions. This includes
     │   │   // stuff like token generation, authentification and unified
     │   │   // response- and request code, ILIAS integration via Login 
     │   │   // and SOAP.
-    │   └── libs
+    │   ├── libs
     │   │   // Integrated (and slightly modified) Slim-Framework
-    │   └── Slim
+    │   ├── Slim
     │   │   // Slim-Framework application that manages all routes, enables
     │   │   // debugging and provides views, etc.
     │   └── app.php
@@ -95,9 +95,9 @@ This mainly includes access to the *admin-panel* application and allowing the pl
     ├── classes 
     │   │   // Used to handle and display the config UI inside ILIAS. This 
     │   │   // just start the admin-panel app.
-    │   └── class.ilRESTConfigGUI.php
+    │   ├── class.ilRESTConfigGUI.php
     │   │   // Stores plugin name is required by ILIAS.
-    │   └── class.ilRESTPlugin.php 
+    │   ├── class.ilRESTPlugin.php 
     │   │   // Unused, but required by ILIAS since the plugin acts as an UIHook.
     │   └── class.ilRESTUIHookGUI.php 
     │
