@@ -16,7 +16,7 @@ Current release: v.0.7.3-alpha
 * Create the *${ILIAS_LOG_DIR}*/restplugin.log file
 * You can now update your database and activate the plugin under Administration > Plugins from inside of ILIAS
 
-##API-Shortcut (Optional)
+##Shortcut (Optional)
 For *Apache-Servers*, a shortcut to http://api.example.de can be setup using the following *virtualhost* and *mod_rewrite settings*:
 * Enable *mod_rewrite* by searching and uncommenting the following line in your *apache config*. (*apache/conf/http.conf*)
 
