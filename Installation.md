@@ -33,6 +33,7 @@ For *Apache-Servers*, a shortcut to http://api.example.de can be setup using the
             ServerName api.example.de
         
             RewriteEngine on
+            RewriteCond %{REQUEST_URI} !^/rest/config [NC]
             RewriteRule ^/(.*)$ /restplugin.php/$1 [PT]
         </VirtualHost>
 
@@ -41,6 +42,7 @@ For *Apache-Servers*, a shortcut to http://api.example.de can be setup using the
 Alternatively add the following just before **&lt;/IfModule&gt;** in the *.htaccess* file provided by ILIAS:
 
     RewriteCond %{HTTP_HOST} ^api.example.de
+    RewriteCond %{REQUEST_URI} !^/rest/config [NC]
     RewriteRule ^/(.*)$ /restplugin.php/$1 [PT]
   
 ##Notes
