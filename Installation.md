@@ -37,7 +37,7 @@ For *Apache-Servers*, a shortcut to http://api.example.de can be setup using the
             RewriteRule ^/(.*)$ /restplugin.php/$1 [PT]
         </VirtualHost>
 
-  It it important to use mod_rewrite and the [PT] PathThrough flag, since otherwise $_SERVER['SCRIPT_NAME'] might be empty otherwise.
+  It it important to use mod_rewrite and the [PT] PathThrough flag, since $_SERVER['SCRIPT_NAME'] might be empty otherwise.
 
 Alternatively add the following just before **&lt;/IfModule&gt;** in the *.htaccess* file provided by ILIAS:
 
