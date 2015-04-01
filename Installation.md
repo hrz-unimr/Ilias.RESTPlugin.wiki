@@ -1,4 +1,4 @@
-##Installation##
+##Installation
 Current release: v.0.7.3-alpha
 
 * Create the required folder structure inside your ILIAS installation:  
@@ -15,8 +15,35 @@ Current release: v.0.7.3-alpha
   **cp** REST/gateways/restplugin.php *${ILIAS_DIR}*/
 * Create the *${ILIAS_LOG_DIR}*/restplugin.log file
 * You can now update your database and activate the plugin under Administration > Plugins from inside of ILIAS
+
+##API-Shortcut (Optional)
+For *Apache-Servers*, a shortcut to http://api.example.de can be setup using the following *virtualhost* and *mod_rewrite settings*:
+* Enable *mod_rewrite* by searching and uncommenting the following line in your *apache config*. (*apache/conf/http.conf*)
+
+        LoadModule rewrite_module modules/mod_rewrite.so
+
+* Make sure the apache *virtualhost config* is included in your apache config file, by uncommenting:  
+
+        Include conf/extra/httpd-vhosts.conf
+
+* Add the following line to your apache *virtualhost config* (*apache/conf/extra/httpd-vhosts.conf*):  
+
+      <VirtualHost *:80>
+          DocumentRoot /path/to/ilias
+          ServerName api.example.de
+        
+          RewriteEngine on
+          RewriteRule ^/(.*)$ /restplugin.php/$1 [PT]
+      </VirtualHost>
+
+  It it important to use mod_rewrite and the [PT] PathThrough flag, since otherwise $_SERVER['SCRIPT_NAME'] might be empty otherwise.
+
+Alternatively add the following at the end of the *.htaccess* file provided by ILIAS:
+
+    RewriteCond %{HTTP_HOST} ^api.example.de
+    RewriteRule ^/(.*)$ /restplugin.php/$1 [PT]
   
-###Notes###
+##Notes
 * The variables *${ILIAS_DIR}* and *${ILIAS_LOG_DIR}* should point to your ILIAS installation
   directory (eg. /var/www/ilias) and the external logging directory set during ILIAS installation
   (eg /var/log) respectively.  
@@ -28,3 +55,4 @@ Current release: v.0.7.3-alpha
   is writeable by the apache process. Normally this means the *www-data* user/group needs read or 
   write access to those directories accordingly.
 * To use the master-branch instead of a release version just replace all occurances of *v.0.7.3-alpha* and *v.0.7.3* with *master*.
+
