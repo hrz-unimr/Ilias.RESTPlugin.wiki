@@ -5,7 +5,7 @@ At current, a template extension is hosted at [https://github.com/disc5/RESTPlug
 
 We are considering at current a place where extensions can be exchanged. If you have ideas or if you developed extensions that you want to share with the ILIAS community please let us know.
 
-The procedure of installing an extension is simple. Copy the folder <extension_name> from the repository to the plugin folder Rest/RESTController/extensions/<extension_name>.
+The procedure of installing an extension is simple. Copy the folder <extension_name> from the repository to the plugin folder REST/RESTController/extensions/<extension_name>.
 
 ## Developing a new extension
 ### The anatomy of an extension
@@ -16,35 +16,55 @@ An extension consists of two parts: a controller and a model.  A controller defi
 Thus a controller invokes one or multiple model methods to combine, evaluate and transforming the resulting data into an output format, which by default is json. Models often encapsulate database access or code involving ILIAS objects.
 
 ### Folder structure
- The template ([https://github.com/disc5/RESTPluginTemplate](https://github.com/disc5/RESTPluginTemplate)) provides a prototypical implementation for an extension. It provides examplary REST endoints for the typical Create-Read-Update-Delete (CRUD) operations. The folder structure for each extension is the same:
+The template ([https://github.com/disc5/RESTPluginTemplate](https://github.com/disc5/RESTPluginTemplate)) provides a prototypical implementation for an extension. It provides examplary REST endoints for the typical Create-Read-Update-Delete (CRUD) operations. The folder structure for each extension is the same:
 
 ```php
   ── extension_name
     ├── models
-    │   └── extension_name_model1.php // one or multiple PHP class files with the suffix php.
+    │   │   // One or multiple PHP class files with the suffix php.
+    │   └── extension_name_model1.php 
     ├── routes
-    │   └── extension_name_routes.php // one or multiple files defining SLIM routes aka controllers
-    ├── apidoc.html // optional, allows for describing the extension API in human readable format
-    └── README.md // for documentation purposes (purpose, features, contact, changelog,...)
+    │   │   // One or multiple files defining SLIM routes aka controllers
+    │   └── extension_name_routes.php 
+    │
+    │   // Optional. Allows for describing the extension API in human readable format
+    ├── apidoc.html 
+    │   // For documentation purposes (purpose, features, contact, changelog,...)
+    └── README.md 
 ```
-***
+
+### Namespaces
+* Warum
+* Konvention (Optional)
+* Wie einen anderes Model benutzten
+* Achtung @root
+
 ### Securing an endpoint
 In the following, we use interchangeably  the terms REST endpoint and SLIM route. There are two principle options to treat a SLIM route. The first option is not to secure a route at all. And the second option is to apply a middleware function that is invoked before the code of a route is being executed. By using middleware functions one is able to control access to a route.
-The ILIAS REST plugin provides a  middleware function  located at libs/inc.ilAuthMiddleware.php and is called ‘authenticate’. It provides the following features:
-* In case of the token-based authentication (default): the token is checked whether it is valid. This means, it is checked, if it has not been compromised and if this is not the case, it is checked if the timestamp of the token is still valid.
-* The permission to enter a route for the current REST client is verified.
-For debugging purposes it is possible to endow a route with the middleware function ‘authenticateTokenOnly’, which expects only a valid token and does not account for REST client access permissions. 
+The ILIAS REST plugin provides some  middleware functions located at REST/RESTController/libs/AuthMiddleware.php:
+* **\RESTController\libs\AuthMiddleware::authenticate** Checks if the user supplied a valid access-token and has permission to execute this action (GET, POST, etc.) on this route (eg. /clients). An access-token is valid if it contains all required data see TokenLib) and hasn't expired.
+* **\RESTController\libs\AuthMiddleware::authenticateTokenOnly** Only checks if the user supplied a valid acces-token.
+* **\RESTController\libs\AuthMiddleware::authenticateILIASAdminRole** Checks if the user supplied a valid access-token and the user that is stored inside the access-token has the admin-role in ILIAS.
+* Or **no** user authentication.
+
+Since user-information is stored inside the access-token, if for any user-related data is required ypu have to use one of the above authentification middlewares.
+Once a user was authenticated using the access-token, the data can be accessed using:
+
+    $app = \Slim\Slim::getInstance();
+    $env = $appp->environment();
+    //$env ['user'], $env ['api_key'], $env ['token'] will be available
 
 #### Examples
-1. Using the authenticate middleware function to secure an endpoint.
+1. Using the *authenticate* middleware function to secure an endpoint.
 
-`$app->get('/v1/users', 'authenticate', function () use ($app) {...`
+`$app->get('/v1/users', '\RESTController\libs\AuthMiddleware::authenticate', function () use ($app) { ... });`
 
 2. Using no middleware function at all.
 
-`$app->get('/items', function () use ($app) { ...`
-***
-Note, within the plugin at a request the availability of functionality is arranged in the following order: library functions > (core &) extension models > controllers. This means, models can use library functions, and route definitions can utilize arbitrary model functions. 
+`$app->get('/items', function () use ($app) { ... });`
+
+The `$app` variable is provided (locally) to all routes (that use the suggested folder-layout) via the RESTControllers *run()*-Method.
+Make sure to use `function () use ($app) { ... }` if you want easy access to the RESTController application inside a route.
 
 ### Dependencies between Extensions
 Up to now we have not implemented any dependency mechanisms for the extensions to not overcomplicate things.  However, it is possible within the controller of one extension to use the models of other extensions, because all extension models are loaded before the route definition files are loaded.
