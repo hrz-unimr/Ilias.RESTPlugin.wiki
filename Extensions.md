@@ -82,8 +82,13 @@ use \RESTController\extensions\<B>\<ModelName>;
 ...
 <ModelName>.doSomething();
 ```
+#### Accessing non-namespace classes
+While php is smart enough to fallback to the global root namespace for functions and variables that cannot be found inside the current namespace, this is not the case for classes.  
+*(Still true as of php 5.6)*
 
-* Achtung @root
+This means in order to access ilias classes one has to tell php to look for them inside the root-namespace.
+This is done by prefixing classnames with `\`, eg. in order to use ilUserObj one has to reference it via `\ilUserObj`.  
+See [Using namespaces: fallback to global function/constant](http://php.net/manual/language.namespaces.fallback.php).
 
 ### Dependencies between Extensions
 It is possible to use the models of another extension inside any other controller or model, because all models are loaded "on-demand".  
