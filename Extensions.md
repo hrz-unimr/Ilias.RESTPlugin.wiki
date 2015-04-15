@@ -67,11 +67,13 @@ Make sure to use `function () use ($app) { ... }` if you want easy access to the
 * Achtung @root
 
 ### Dependencies between Extensions
-It is possible to use the models of other another extension inside any controller or even model, because all models are loaded "on-demand".  
+It is possible to use the models of another extension inside any other controller or model, because all models are loaded "on-demand".  
 This structure allows for dealing with following two scenarios (see diagram): 
 
-1. If extensions A and B are located within the same installation, it is possible that extension A can use the routes defined by extension B and it is possible that the controller of extension A can use the models defined in extension B.  
-In the later case one has to make sure to use the correct namespace when accessing models from extension B.  
+1. If extensions A and B are located within the same installation:
+1.1 It is possible that extension A can use the routes defined by extension B.
+1.2 It is possible that the controller of extension A can use models defined in extension B.  
+In this case one has to make sure to use the correct namespace when accessing models from extension B.  
   Either use fully quantified names:
   ```
   \RESTController\extension\<B>\<ModelName>.doSomething();
@@ -84,11 +86,13 @@ In the later case one has to make sure to use the correct namespace when accessi
   <ModelName>.doSomething();
   ```
 
-2. If extensions A and B are located at different installations, then extension A can make use of the functionality of extension B  only through the provided endpoints defined by extension B ,i.e. by an API call.
+2. If extensions A and B are located at different installations, then extension A can make use of the functionality of extension B only through the provided endpoints defined by extension B ,i.e. by an API call.
 
 ![](https://cloud.githubusercontent.com/assets/7113474/4717612/d257af9e-5916-11e4-934e-6ac07c804ff9.PNG)
 
 #### Examples
-Example for scenario 1: Reusing the code from another extension model, e.g. to provide more functionality. 
+Example for scenario 1:  
+Reusing the code from another extension model, e.g. to provide more functionality. 
 
-Example for scenario 2: Cloning a file from installation 1 to installation 2.
+Example for scenario 2:  
+Cloning a file from installation 1 to installation 2.
