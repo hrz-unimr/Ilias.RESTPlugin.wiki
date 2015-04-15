@@ -70,21 +70,21 @@ Make sure to use `function () use ($app) { ... }` if you want easy access to the
 It is possible to use the models of another extension inside any other controller or model, because all models are loaded "on-demand".  
 This structure allows for dealing with following two scenarios (see diagram): 
 
-1. If extensions A and B are located within the same installation:
-1.1 It is possible that extension A can use the routes defined by extension B.
-1.2 It is possible that the controller of extension A can use models defined in extension B.  
-In this case one has to make sure to use the correct namespace when accessing models from extension B.  
-  Either use fully quantified names:
-  ```
-  \RESTController\extension\<B>\<ModelName>.doSomething();
-  ```
-  
-  or alternative add models from B into A's namespace via:
-  ```
-  use \RESTController\extension\<B>\<ModelName>;
-  ...
-  <ModelName>.doSomething();
-  ```
+1. If extensions A and B are located within the same installation:  
+  1.1 It is possible that extension A can use the routes defined by extension B.  
+  1.2 It is possible that the controller of extension A can use models defined in extension B.  
+    In this case one has to make sure to use the correct namespace when accessing models from extension B.  
+    Either use fully quantified names:
+    ```
+    \RESTController\extensions\<B>\<ModelName>.doSomething();
+    ```
+    
+    or alternative add models from B into A's namespace via:
+    ```
+    use \RESTController\extensions\<B>\<ModelName>;
+    ...
+    <ModelName>.doSomething();
+    ```
 
 2. If extensions A and B are located at different installations, then extension A can make use of the functionality of extension B only through the provided endpoints defined by extension B ,i.e. by an API call.
 
