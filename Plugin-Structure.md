@@ -127,4 +127,4 @@ Models on the other hand will be loaded "on-demand" using a customized PSR-0 aut
 * Any class inside the **\RESTController\**** namespace that is not found by one of the above methods is forwarded to the Slim-Framework auto-loader, but with the **\RESTController\** stripped from its namespace.
 * Any class not inside the **\RESTController\**** namespace will be loaded using the Slim-Framework auto-loader, which basically treats namespaces as folders, using the classname as filename.
 
-You can of course add your own auto-loader using *spl_autoload_register*.
+You can of course add your own auto-loader using *[spl_autoload_register](http://php.net/manual/en/function.spl-autoload-register.php)*.
