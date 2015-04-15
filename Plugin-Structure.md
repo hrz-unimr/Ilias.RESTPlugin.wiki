@@ -121,10 +121,10 @@ This mainly includes access to the *admin-panel* application and allowing the pl
 The RESTController comes with its own namespace-based class loader for Models. All routes will be loaded by default, in order to do request-url matching.
 
 The auto-loader works as follows:
-* Any class inside the \RESTController\libs\\\* namespace will be searched in the REST\RESTController\libs\ directory using its classname as filename.
-* Any class inside the \RESTController\core\\\* namespace will be searched in the REST\RESTController\core\\\*\models\ directory using its classname as filename.
-* Any class inside the \RESTController\extensions\\\* namespace will be searched in the REST\RESTController\extensions\\\*\models\ directory using its classname as filename.
-* Any class inside the \RESTController\\\*\* namespace that is not found by one of the above methods is forwarded to the Slim-Framework auto-loader, but with the \RESTController\ stripped from its namespace.
-* Any class not inside the \RESTController\\\*\* namespace will be loaded using the Slim-Framework auto-loader, which basically treats namespaces as folders, using its classname as filename.
+* Any class inside the **/RESTController/libs/*** namespace will be searched in the *REST/RESTController/libs/* directory using its classname as filename.
+* Any class inside the **/RESTController/core/*** namespace will be searched in the *REST/RESTController/core/***/models/* directory using its classname as filename.
+* Any class inside the **/RESTController/extensions/*** namespace will be searched in the */REST/RESTController/extensions/***/models/* directory using its classname as filename.
+* Any class inside the **/RESTController/**** namespace that is not found by one of the above methods is forwarded to the Slim-Framework auto-loader, but with the **/RESTController/** stripped from its namespace.
+* Any class not inside the **/RESTController/**** namespace will be loaded using the Slim-Framework auto-loader, which basically treats namespaces as folders, using THE classname as filename.
 
 You can of course add your own auto-loader using *spl_autoload_register*.
