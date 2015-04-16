@@ -128,3 +128,22 @@ Models on the other hand will be loaded "on-demand" using a customized PSR-0 aut
 * Any class not inside the **\RESTController\**** namespace will be loaded using the Slim-Framework auto-loader, which basically treats namespaces as folders, using the classname as filename.
 
 You can of course add your own auto-loader using *[spl_autoload_register](http://php.net/manual/en/function.spl-autoload-register.php)*.
+
+##Environment
+The Slim-Framework provides a (global singleton) environment which can be accessed using `\Slim\Slim::getInstance()->environment()`. For a basic overview see [Documentation](http://docs.slimframework.com/environment/overview/).
+
+The RESTController also inserts some variables into this environment, such as:
+* 'client_id' - 
+* When using one of the provided authentification middlewares (REST\RESTController\libs\AuthMiddleware), which require a valid access token, the following variables will also be available:
+  * 'user' - The user that is stored inside the token
+  * 'api_key' - The api-key that is stored inside the token
+  * 'token' - The complete token found by the middleware
+
+##Sending a response (WIP)
+* Exceptions
+* $app->halt();
+* $app->sendData();
+* Explain RESTResponse methods & fields
+
+##Extracting request data (WIP)
+* Explain RESTRequest methods & fields
