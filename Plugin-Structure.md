@@ -133,7 +133,7 @@ You can of course add your own auto-loader using *[spl_autoload_register](http:/
 The Slim-Framework provides a (global singleton) environment which can be accessed using `\Slim\Slim::getInstance()->environment()`. For a basic overview see [Documentation](http://docs.slimframework.com/environment/overview/).
 
 The RESTController also inserts some variables into this environment, such as:
-* 'client_id' - 
+* 'client_id' - TODO: Where is this set?! (app.php, AuthMiddleware.php, ilias.ini.php->clients->default)
 * When using one of the provided authentification middlewares (REST\RESTController\libs\AuthMiddleware), which require a valid access token, the following variables will also be available:
   * 'user' - The user that is stored inside the token
   * 'api_key' - The api-key that is stored inside the token
