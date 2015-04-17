@@ -151,5 +151,6 @@ The RESTController also inserts some variables into this environment, such as:
 * Explain RESTRequest methods & fields
 
 ##Coding style & documentation
-Design Rules (PSR, etc.)
-http://stackoverflow.com/questions/12445972/stop-using-global-in-php
+* Design Rules (PSR, etc.)
+* http://stackoverflow.com/questions/12445972/stop-using-global-in-php
+* http://stackoverflow.com/questions/5166087/php-global-in-functions
