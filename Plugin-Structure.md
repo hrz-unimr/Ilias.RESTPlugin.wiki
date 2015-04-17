@@ -154,3 +154,8 @@ The RESTController also inserts some variables into this environment, such as:
 * Design Rules (PSR, etc.)
 * http://stackoverflow.com/questions/12445972/stop-using-global-in-php
 * http://stackoverflow.com/questions/5166087/php-global-in-functions
+* http://tomnomnom.com/posts/why-global-state-is-the-devil-and-how-to-avoid-using-it
+* http://c2.com/cgi/wiki?GlobalVariablesAreBad
+* http://en.wikipedia.org/wiki/SOLID_%28object-oriented_design%29
+* http://en.wikipedia.org/wiki/Code_smell
+* http://en.wikipedia.org/wiki/GRASP_(object-oriented_design)
