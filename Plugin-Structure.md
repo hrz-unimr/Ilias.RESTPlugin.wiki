@@ -140,10 +140,11 @@ The RESTController also inserts some variables into this environment, such as:
   * 'token' - The complete token found by the middleware
 
 ##Sending a response (WIP)
-* Exceptions
+* Exceptions (RESTException oder custom)
 * $app->halt();
-* $app->sendData();
+* $app->success();
 * Explain RESTResponse methods & fields
+* Wann/Welche methode und was macht sie?!
 
 ##Extracting request data (WIP)
 * Explain RESTRequest methods & fields
