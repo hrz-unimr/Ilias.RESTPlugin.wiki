@@ -134,6 +134,7 @@ The Slim-Framework provides a (global singleton) environment which can be access
 
 The RESTController also inserts some variables into this environment, such as:
 * 'client_id' - TODO: Where is this set?! (app.php, AuthMiddleware.php, ilias.ini.php->clients->default)
+* app_directory - TODO: ...
 * When using one of the provided authentification middlewares (REST\RESTController\libs\AuthMiddleware), which require a valid access token, the following variables will also be available:
   * 'user' - The user that is stored inside the token
   * 'api_key' - The api-key that is stored inside the token
