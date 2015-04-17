@@ -149,3 +149,7 @@ The RESTController also inserts some variables into this environment, such as:
 
 ##Extracting request data (WIP)
 * Explain RESTRequest methods & fields
+
+##Coding style & documentation
+PSR
+http://stackoverflow.com/questions/12445972/stop-using-global-in-php
