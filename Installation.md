@@ -1,7 +1,7 @@
 ##Installation
 Current release: v.0.7.3-alpha
 
-* Download latest release version of the RESTPlugin to a temporary:  
+* Download latest release version to a temporary folder:  
   ``wget https://github.com/hrz-unimr/Ilias.RESTPlugin/archive/v.0.7.3-alpha.zip``
 * Unzip the downloaded zip-file:  
   ``unzip v.0.7.3.zip``
