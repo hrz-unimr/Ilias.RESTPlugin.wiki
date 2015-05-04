@@ -7,30 +7,41 @@ Current release: v.0.7.3-alpha
   ``unzip v.0.7.3.zip``
 * Move all extracted files into your ILIAS folder:  
   ``mv RESTPlugin-v.0.7.3-alpha/* ${ILIAS_DIR}/``
-* [**Optional**] Create a log-file for the RESTPlugin under ``${ILIAS_LOG_DIR}/restplugin.log``  
+* [**Optional**] Create a log-file for the RESTPlugin under:  
+  ``${ILIAS_LOG_DIR}/restplugin.log``  
 * Update the database and activate the plugin by logging into ILIAS and navigating to:  
   *Administration > Plugins > REST (Actions) > Update*  
   *Administration > Plugins > REST (Actions) > Activate*
 
 ##Shortcut (Optional)
-For *Apache-Servers*, a shortcut to http://api.example.de can be setup using the following *virtualhost* and *mod_rewrite settings*:
+For an *Apache-Server*, a shortcut from *api.example.com/...* to *example.com/restplugin.php/...* can be established using the following setup:
 * Enable *mod_rewrite*:  
-  [**Windows**] Make sure ``LoadModule rewrite_module modules/mod_rewrite.so`` is uncommented inside your *apache/conf/http.conf*.  
-  [**Ubuntu**] Download and install mod_rewrite via ``sudo apt-get install rewrite`` and ``sudo a2enmod rewrite``.
-* Add the following line to your web-sites VirtualHost (or your .htaccess file):  
-````
-  ServerAlias ${ILIAS_API_URL}
+  [**Windows**] Uncomment ``LoadModule rewrite_module modules/mod_rewrite.so`` inside the apache config file. (*eg. apache/conf/http.conf*).  
+  [**Ubuntu**] Download and install mod_rewrite via ``sudo apt-get install rewrite`` and ``sudo a2enmod rewrite``.  
+  [**All**] Restart Apache afterwards!
+* Add the following line to your web-sites VirtualHost:
+  ````
+  ServerAlias api.example.com
   <Directory "${ILIAS_DIR}">
     RewriteEngine	on
-    RewriteCond %{HTTP_HOST} ^${ILIAS_API_URL} [NC]
+    RewriteCond %{HTTP_HOST} ^api.example.com [NC]
     RewriteCond %{REQUEST_URI} !^/Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST/apps/admin/ [NC]
     RewriteCond %{REQUEST_URI} !^/restplugin.php [NC]
     RewriteRule ^(.*)$ /restplugin.php/$1 [L]
   </Directory>
-````
-* [**Optional**] Enable ip-redirections from ${ILIAS_API_URL} to your localhost by adding an ``127.0.0.1 ${ILIAS_API_URL}`` entry to your *hosts* file.  
-  [**Windows**] Located at ``%SystemRoot%\system32\drivers\etc\hosts``  
-  [**Linux**] Located at ``/etc/hosts``
+  ````    
+    Or your .htaccess file:
+  ````
+    RewriteEngine	on
+    RewriteCond %{HTTP_HOST} ^api.example.com [NC]
+    RewriteCond %{REQUEST_URI} !^/Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST/apps/admin/ [NC]
+    RewriteCond %{REQUEST_URI} !^/restplugin.php [NC]
+    RewriteRule ^(.*)$ /restplugin.php/$1 [L]
+  ````    
+    (*Replace api.example.com with actual URL*)
+* [**Optional**] Enable IP-Redirections from api.example.com to your localhost by adding an ``127.0.0.1 api.example.com`` entry to your *hosts* file, located at:  
+  [**Windows**] ``%SystemRoot%\system32\drivers\etc\hosts``  
+  [**Linux**] ``/etc/hosts``
   
 ##Notes
 * The variables *${ILIAS_DIR}* and *${ILIAS_LOG_DIR}* should point to your ILIAS installation
