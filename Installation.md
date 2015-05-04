@@ -6,7 +6,7 @@ Current release: v.0.7.3-alpha
 * Unzip the downloaded zip-file:  
   ``unzip v.0.7.3.zip``
 * Move all extracted files into your ILIAS folder:  
-  ``mv RESTPlugin-v.0.7.3-alpha/** *${ILIAS_DIR}/``
+  ``mv RESTPlugin-v.0.7.3-alpha/* ${ILIAS_DIR}/``
 * [**Optional**] Create a log-file for the RESTPlugin under ``${ILIAS_LOG_DIR}/restplugin.log``  
 * Update the database and activate the plugin by logging into ILIAS and navigating to:  
   *Administration > Plugins > REST (Actions) > Update*  
