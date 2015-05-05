@@ -9,13 +9,17 @@ sets of libraries will work (better) together.
 * Autoloader - [PSR-4](http://www.php-fig.org/psr/psr-4/)
 
 ##(PHP) Design Patterns and Tips
-* [WIP] http://www.phptherightway.com/
-* [WIP] http://en.wikipedia.org/wiki/SOLID_%28object-oriented_design%29
-* [WIP] http://en.wikipedia.org/wiki/GRASP_(object-oriented_design)
+The following websites give some php-specific design tips and how to avoid common pitfalls when building anything bigger in php.
+* Comprehensive "best-practice" reference for PHP - http://www.phptherightway.com/
+* General OOP Guidelines - http://en.wikipedia.org/w/index.php?title=SOLID_(object-oriented_design)
+* General OOP Design Patterns -  http://en.wikipedia.org/w/index.php?title=GRASP_(object-oriented_design)
+* Model-View-Controller Design in PHP - http://tutorials.lemme.at/mvc-mit-php/ [German]
 
-##Bad code smells
-* [WIP] http://stackoverflow.com/questions/12445972/stop-using-global-in-php
-* [WIP] http://stackoverflow.com/questions/5166087/php-global-in-functions
-* [WIP] http://tomnomnom.com/posts/why-global-state-is-the-devil-and-how-to-avoid-using-it
-* [WIP] http://c2.com/cgi/wiki?GlobalVariablesAreBad
-* [WIP] http://en.wikipedia.org/wiki/Code_smell
+##Code smells
+A code smell is a surface indication that usually corresponds to a deeper problem in the system. A code smell is by definition something that's quick to spot - or *sniffable*, but code smells don't always indicate a problem.
+The links below can be used as reference to look for bad design inside your code.
+* General code smells - http://en.wikipedia.org/wiki/Code_smell
+* Why you should avoid globals, singletons and static classes:
+  * http://tomnomnom.com/posts/why-global-state-is-the-devil-and-how-to-avoid-using-it
+  * http://stackoverflow.com/questions/5166087/php-global-in-functions?answertab=votes#tab-top
+  * http://c2.com/cgi/wiki?GlobalVariablesAreBad
