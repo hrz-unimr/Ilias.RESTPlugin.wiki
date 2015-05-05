@@ -20,8 +20,7 @@ For an *Apache-Server*, a shortcut from *api.example.com/...* to *example.com/re
   [**Ubuntu**] Download and install mod_rewrite via  
   ``sudo apt-get install rewrite``  
   ``sudo a2enmod rewrite``.  
-  [**All**] Restart Apache afterwards!
-* Add the following line to your web-sites VirtualHost:
+* Add the following lines to your web-sites VirtualHost:
 ````
     ServerAlias api.example.com
     <Directory "${ILIAS_DIR}">
@@ -31,22 +30,20 @@ For an *Apache-Server*, a shortcut from *api.example.com/...* to *example.com/re
       RewriteCond %{REQUEST_URI} !^/restplugin.php [NC]
       RewriteRule ^(.*)$ /restplugin.php/$1 [L]
     </Directory>
-```` 
+````
+* Make sure to restart Apache afterwards
 * [**Optional**] Enable IP-Redirections from api.example.com to your localhost by adding an ``127.0.0.1 api.example.com`` entry to your *hosts* file, located at:  
   [**Windows**] ``%SystemRoot%\system32\drivers\etc\hosts``  
   [**Linux**] ``/etc/hosts``
-  
+
 ##Notes
 * The variables *${ILIAS_DIR}* and *${ILIAS_LOG_DIR}* should point to your ILIAS installation
   directory (eg. /var/www/ilias) and the external logging directory set during ILIAS installation
-  (eg /var/log/apache2) respectively.
-* On a unix-like operating-systems make sure the ILIAS and the plugin directory is readable and the log-file is writeable by the webserver. 
-For an Apache-Server on Ubuntu use the following commands:  
+  (eg. /var/log/apache2) respectively.
+* On a unix-like operating-systems make sure the ILIAS and the plugin directory is readable and the log-file is writeable by the webserver.
+For an Apache-Server on Ubuntu use the following commands:
 ````
   chown -R www-data:www-data ${ILIAS_DIR}/
   chmod -R 755 ${ILIAS_DIR}/
-
-  chown www-data:www-data ${ILIAS_LOG_DIR}/restplugin.php
-  chmod 755 ${ILIAS_LOG_DIR}/restplugin.php
 ````
-* To use the master-branch instead of a release version just replace all occurances of *v.0.7.3-alpha* and *v.0.7.3* with *master*.
+* To use the master-branch instead of a release version, just replace all occurances of *v.0.7.3-alpha* and *v.0.7.3* with *master*.

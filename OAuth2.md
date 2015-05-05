@@ -7,7 +7,7 @@ The built-in OAuth2 component of the plugin plays an important role for authoriz
 
 ###Demo
 An OAuth2 demo showcasing all available methods for gaining a bearer token can be found under
-*${REST_PLUGIN_DIR}*/apps/html5/demos/oauth2demo/start.php .
+*${REST_PLUGIN_DIR}*/apps/oauth2demo/start.php .
 
 ###Examples
 
@@ -20,7 +20,7 @@ An OAuth2 demo showcasing all available methods for gaining a bearer token can b
     >    "token_type":"bearer",
     >    "scope":null
     > }
-    
+
 **Use your OAuth 2.0 Access Token**
 
     curl -H "Authorization: Bearer <TOKEN>" http://localhost/restplugin.php/dev/hello

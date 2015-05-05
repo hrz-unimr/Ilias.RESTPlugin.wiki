@@ -1,5 +1,6 @@
 ### [Home](./)
 ### [Install](Installation)
 ### [Extensions](Extensions)
+### [Design](Design)
+### [Conventions](Conventions)
 ### [OAuth2](OAuth2)
-### [Structure](Plugin Structure)

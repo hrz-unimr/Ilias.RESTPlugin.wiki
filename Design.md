@@ -1,0 +1,187 @@
+##Basic Overview
+
+This plugin structure can be divided into certain logic segments:
+* The *RESTController* (everything inside the RESTController folder) that handels all REST logic,
+such as managing routes, fetching data from ILIAS, handling authentification using tokens, interpreting REST calls and generating REST responses. The *RESTController* itself can also be devided into further logic segments:
+  * Core routes (core folder) that are required for the *admin-panel*, authorisation as well as authentification.
+  * The *RESTController* can be extended using extensions (extensions folder).
+  * Common code (libs folder) that is useful for multiple routes/extensions.
+* The *ILIAS-Plugin* (plugin.php, sql-, lang- and classes-folders) that allows ILIAS to manage the  *RESTController* to a certain degree.
+This mainly includes access to the *admin-panel* application and allowing the plugin to be disabled.
+* *Applications* using the REST interface (everything inside the apps folder).  
+  * The *admin-panel* which is build via *HTML5, jQuery, AngularJS* and certain other libraries and allows to manage client access-rights (*API-Keys, secrets, authentification methods, route permissions*) for the *RESTPlugin*.  
+  * A *demo* application showcasing all possible methods to gain access-tokens using OAuth2.
+* Some *development tools* (tools folder) allow easy "under the hood" access to ILIAS and the plugin itself.
+
+##Detailed Structure
+
+```php
+<ROOT>
+ |    // Main plugin directory.
+ ├── Customizing\global\plugins\Services\UIComponent\UserInterfaceHook\REST
+ │  │   // Contains web-applications that are independent of ILIAS and use
+ │  │   // the plugins REST-Interface.
+ │  ├── apps
+ │  │   │   // The admin-panel application that controls plugin settings
+ │  |   |   // by using its own REST-Interface.
+ │  │   │   // The admin-panel uses various JavaScript and CSS libraries to
+ │  │   │   // improve quality and to prevent reinventing the wheel.
+ │  │   │   // Libs: AngularJS & Plugins, jQuery, LESS, Modernizr, Animate.css
+ │  │   │   // Bootstrap.css, normalize.css, html5-poilerplates, etc.
+ │  │   ├── admin
+ │  │   │   // Demo-application that showcases how to implement all OAuth2
+ │  |   |   // authentification methods .
+ │  │   └── oauth2demo
+ │  │
+ │  │   // Contains some tools that can be used for development.
+ │  ├── tools
+ │  │   │   // Contains a script that initializes ILIAS and allows easy
+ │  │   │   // access to most ILIAS features.
+ │  │   ├── dev
+ │  │   │   // Contains the IPython shell that can be used to access
+ │  │   │   // ILIAS directly.
+ │  │   └── ilias-shell
+ │  │
+ │  │   // Contains the main REST logic. Handles all routes, models and
+ │  │   // optionally views.
+ │  ├── RESTController
+ │  │   │   // All RESTPlugin extensions should be placed inside this folder
+ │  │   │   // following a certain sub-folder structure.
+ │  │   ├── extensions
+ │  │   │   │   // Each extension should be inside its own sub-folder,
+ │  │   │   |   // preferably using a unique, descriptive name.
+ │  │   │   ├── <Extension-Name>
+ │  │   │   │   │   // Extension models should go into this folder,
+ │  │   │   │   │   // See "Extensions" (Wiki) for details.
+ │  │   │   │   │   // In short Models should include all logic.
+ │  │   │   │   ├── models
+ │  │   │   │   │   // Extension routes should go into this folder,
+ │  │   │   │   │   // See "Extensions" (Wiki) for details.
+ │  │   │   │   │   // In short Routes should use models to build responses.
+ │  │   │   │   ├── routes
+ │  │   │   │   │   // [Optional] If your route requires to render HTML
+ │  │   │   │   │   // instead of create a REST response, templates should
+ │  │   │   │   │   // be places inside this folder and "rendered" using
+ │  │   │   │   │   // the Slim-Framework via \Slim\Views.
+ │  │   │   │   ├── [views]
+ │  │   │   │   │   // A short desciption of the extension (using github
+ │  │   │   │   │   // markdown wiki-language)
+ │  │   │   │   ├── readme.md
+ │  │   │   │   │   // A full human-readable API documentation, preferably
+ │  │   │   │   │   // directly generated from your Routes using JAVADOC
+ │  │   │   │   │   // and doxygen.
+ │  │   │   │   └── apidoc.html
+ │  │   |   |
+ │  │   │   └── ...
+ │  │   │
+ │  │   |   // Ths folder contains all core extensions, eg. those required
+ │  │   │   // by the admin-panel.
+ │  │   ├── core
+ │  │   │   └── ...
+ │  │   |
+ │  │   │   // Common code shared by all (core) extensions. This includes
+ │  │   │   // stuff like token generation, authentification and unified
+ │  │   │   // response- and request code, ILIAS integration via Login
+ │  │   │   // and SOAP.
+ │  │   ├── libs
+ │  │   │   // Integrated (and slightly modified) Slim-Framework
+ │  │   ├── Slim
+ │  │   │   // Slim-Framework application that manages all routes, enables
+ │  │   │   // debugging and provides views, etc.
+ │  │   └── app.php
+ │  │
+ │  │   // Contains the ILIAS-Plugin's classes.
+ │  │   // (required by ILIAS plugin infastructure)
+ │  ├── classes
+ │  │   │   // Used to handle and display the config UI inside ILIAS. This
+ │  │   │   // just start the admin-panel app.
+ │  │   ├── class.ilRESTConfigGUI.php
+ │  │   │   // Stores plugin name is required by ILIAS.
+ │  │   ├── class.ilRESTPlugin.php
+ │  │   │   // Unused, but required by ILIAS since the plugin acts as an UIHook.
+ │  │   └── class.ilRESTUIHookGUI.php
+ │  │
+ │  │   // Stores all localized strings for the ILIAS-Plugin.
+ │  ├── lang
+ │  │   │   // Language file for a specific language-CODE.
+ │  │   └── ilias_<CODE>.lang
+ │  │
+ │  │   // ILIAS database update files need to be stored here.
+ │  ├── sql
+ │  │   │   // This will be executed when installing/upgrading the plugin.
+ │  │   └── dbupdate.php
+ │  │
+ │  │   // Used by ILIAS to detect plugin data such as version, name and
+ │  │   // ILIAS version requirements.
+ │  └── plugin.php
+ │  
+ │   // Starting point for all REST calls. Any call to this file should
+ │   // start the RESTController, Initialize ILIAS, detect and process
+ │   // the given route, eg. "example.com/restplugin.php/routes".
+ └── restplugin.php
+```
+
+### Namespaces
+The RESTController uses different namespaces to separate itself into smaller segments and also to separate itself from other components, such as the ILIAS core.  
+In addition namespaces are used to load its classes "on-demand" via php's autoload mechanism.
+
+The following conventions are used and should (but don't have to) be followed:
+* All classes that belong to the RESTController should use *\\RESTController\\* as namespace prefix.
+* All shared functionality is provided by classes in the *\\RESTController\libs\\[name]* namespace.
+* All core routes and models are located inside the *\\RESTController\core\\[name]* namespace.
+* All extension routes and models are located inside the *\\RESTController\\extensions\\[name]* namespace.
+
+In order to use models from one extension (or the core) inside another extension you have to make sure to use the correct namespace.  
+Either use the fully quantified names:
+```
+\RESTController\extensions\<B>\<ModelName>.doSomething();
+```
+
+Or alternatively add model B into A's namespace via:
+```
+use \RESTController\extensions\<B>\<ModelName>;
+...
+<ModelName>.doSomething();
+```
+
+#### Accessing non-namespace classes
+While php is smart enough to fallback to the global root namespace for functions and variables that cannot be found inside the current namespace, this is not the case for classes. *(Still true as of php 5.6)*
+
+This means in order to access ILIAS classes one has to directly tell php to look for them inside the root-namespace.
+This is done by prefixing class-names with `\`, eg. in order to use ilUserObj one has to reference it via `\ilUserObj`.  
+See [Using namespaces: fallback to global function/constant](http://php.net/manual/language.namespaces.fallback.php).
+
+##Auto-Loading:
+
+All routes (files) that are stored using the above folder-structure will be loaded (included) automatically during **run()**, since all routes need to be available in order to match the request-url to the correct route.
+
+Models on the other hand will be loaded "on-demand" using a customized PSR-0 auto-loader, which works as follows:
+* The auto-loader tries to load a class by including the file with the class-name as filename.
+* Any class inside the **\\RESTController\\libs\\** namespace will be searched in the *REST/RESTController/libs/* directory.
+* Any class inside the **\\RESTController\\core\\#** namespace will be searched in the *REST/RESTController/core/#/models/*  directory.
+* Any class inside the **\\RESTController\\extensions\\#** namespace will be searched in the */REST/RESTController/extensions/#/models/* directory.
+* Any class inside the **\\RESTController\\** namespace that is not found by one of the above methods is forwarded to the Slim-Framework auto-loader, but with the **\\RESTController\\** stripped from its namespace.
+* Any class not inside the **\RESTController\** namespace will be loaded using the Slim-Frameworks auto-loader, which basically treats namespaces as folders.
+
+You can of course add your own auto-loader using *[spl_autoload_register](http://php.net/manual/en/function.spl-autoload-register.php)*.
+
+##Environment
+The Slim-Framework provides a (global singleton) environment which can be accessed using `\Slim\Slim::getInstance()->environment()`. For a basic overview see [Documentation](http://docs.slimframework.com/environment/overview/).
+
+The RESTController also inserts some variables into this environment, such as:
+* 'client_id' - ILIAS client-id, given during the setup stage of ILIAS. (Don not confuse with an ILIAS user)
+* app_directory - Full path (on the server) to the RESTController directory inside the plugin directory
+* When using one of the provided authentification middlewares (REST\RESTController\libs\AuthMiddleware), the following variables will also be available:
+  * 'user' - The user that is stored inside the token
+  * 'api_key' - The api-key that is stored inside the token
+  * 'token' - The complete token found by the middleware
+
+##Fetching the request data
+* [WIP] Explain RESTRequest methods & fields
+
+##Sending a response
+* [WIP] Exceptions (RESTException or custom)
+* [WIP] $app->halt();
+* [WIP] $app->success();
+* [WIP] Explain RESTResponse methods and fields. (status will be auto-added)
+* [WIP] Which method should be used when and why?

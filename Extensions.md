@@ -22,15 +22,15 @@ The template ([https://github.com/disc5/RESTPluginTemplate](https://github.com/d
   ── extension_name
     ├── models
     │   │   // One or multiple PHP class files with the suffix php.
-    │   └── extension_name_model1.php 
+    │   └── extension_name_model1.php
     ├── routes
     │   │   // One or multiple files defining SLIM routes aka controllers
-    │   └── extension_name_routes.php 
+    │   └── extension_name_routes.php
     │
     │   // Optional. Allows for describing the extension API in human readable format
-    ├── apidoc.html 
+    ├── apidoc.html
     │   // For documentation purposes (purpose, features, contact, changelog,...)
-    └── README.md 
+    └── README.md
 ```
 
 ### Securing an endpoint
@@ -60,39 +60,9 @@ Once a user was authenticated using the access-token, the data can be accessed i
 The `$app` variable is provided (locally) to all routes (that use the suggested folder-layout) via the RESTControllers *run()*-Method.
 Make sure to use `function () use ($app) { ... }` if you want easy access to the RESTController application inside a route.
 
-### Namespaces
-The RESTController uses different namespaces to separate itself into smaller segments and also to separate itself from other components, such as the ILIAS core.  
-In addition namespaces are used to load its classes "on-demand" via php's autoload mechanism.
-
-The following conventions are used and should (but don't have to) be followed:
-* All classes that belong to the RESTController are located inside use \RESTController\ as namespace prefix.
-* All shared functionality is provided by classes in the \RESTController\libs\ namespace (with max 1 sub-namespace depth).
-* All core routes and models are located inside the \RESTController\core\ namespace  (with max 1 sub-namespace depth).
-* All extension routes and models are located inside the \RESTController\extensions\ namespace  (with max 1 sub-namespace depth).
-
-In order to use models from one extension (or the core) inside another extension you have to make sure to use the correct namespace.  
-Either use fully quantified names:
-```
-\RESTController\extensions\<B>\<ModelName>.doSomething();
-```
-
-Or alternatively add models from B into A's namespace via:
-```
-use \RESTController\extensions\<B>\<ModelName>;
-...
-<ModelName>.doSomething();
-```
-#### Accessing non-namespace classes
-While php is smart enough to fallback to the global root namespace for functions and variables that cannot be found inside the current namespace, this is not the case for classes.  
-*(Still true as of php 5.6)*
-
-This means in order to access ilias classes one has to tell php to look for them inside the root-namespace.
-This is done by prefixing classnames with `\`, eg. in order to use ilUserObj one has to reference it via `\ilUserObj`.  
-See [Using namespaces: fallback to global function/constant](http://php.net/manual/language.namespaces.fallback.php).
-
 ### Dependencies between Extensions
 It is possible to use the models of another extension inside any other controller or model, because all models are loaded "on-demand".  
-This structure allows for dealing with following two scenarios (see diagram): 
+This structure allows for dealing with following two scenarios (see diagram):
 
 1. If extensions A and B are located within the same installation:  
   1.1 It is possible that extension A can use the routes defined by extension B.  
@@ -103,7 +73,12 @@ This structure allows for dealing with following two scenarios (see diagram):
 
 #### Examples
 Example for scenario 1:  
-Reusing the code from another extension model, e.g. to provide more functionality. 
+Reusing the code from another extension model, e.g. to provide more functionality.
 
 Example for scenario 2:  
 Cloning a file from installation 1 to installation 2.
+
+### Further Information
+In Addition, when implementing a new Extensions it is advisable to read the Information the following pages:
+* Take a look at the [general Design](Design) of the REST Plugin, most importanly the sections about Namespaces, Environment and Request/Response handling. This should give some feedback on how to best integrate the Extension into the REST Plugin.
+* Feel free to read the Information on [Code-Conventions](Conventions). Since PHP is prone to allow bad design, this should help detect and prevent commonn pitfalls.
