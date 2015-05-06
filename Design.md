@@ -166,12 +166,12 @@ Models on the other hand will be loaded "on-demand" using a customized PSR-0 aut
 You can of course add your own auto-loader using *[spl_autoload_register](http://php.net/manual/en/function.spl-autoload-register.php)*.
 
 ##Environment
-The Slim-Framework provides a (global singleton) environment which can be accessed using `\Slim\Slim::getInstance()->environment()`. For a basic overview see [Documentation](http://docs.slimframework.com/environment/overview/).
+The Slim-Framework provides a (global singleton) environment which can be accessed using `\RESTController\RESTController::getInstance()->environment()`. For a basic overview see [Documentation](http://docs.slimframework.com/environment/overview/).
 
 The RESTController also inserts some variables into this environment, such as:
 * 'client_id' - ILIAS client-id, given during the setup stage of ILIAS. (Don not confuse with an ILIAS user)
 * app_directory - Full path (on the server) to the RESTController directory inside the plugin directory
-* When using one of the provided authentification middlewares (REST\RESTController\libs\AuthMiddleware), the following variables will also be available:
+* When using one of the provided authentification middlewares (REST\\RESTController\\libs\\AuthMiddleware), the following variables will also be available:
   * 'user' - The user that is stored inside the token
   * 'api_key' - The api-key that is stored inside the token
   * 'token' - The complete token found by the middleware
@@ -180,8 +180,42 @@ The RESTController also inserts some variables into this environment, such as:
 * [WIP] Explain RESTRequest methods & fields
 
 ##Sending a response
-* [WIP] Exceptions (RESTException or custom)
-* [WIP] $app->halt();
-* [WIP] $app->success();
-* [WIP] Explain RESTResponse methods and fields. (status will be auto-added)
-* [WIP] Which method should be used when and why?
+There are several standardized ways to send a response to the client. This methods should be preferred over using *low-level* php-functions such as echo, headers, etc.  
+Assuming the ``$app`` variable point an instance of the RESTController, eg. ``$app = \RESTController\RESTController::getInstance()``, responses can be genereated by the following methods:
+
+* If a route or model wants to send failure information (eg. missing request parameters) to the client it should use:
+```php
+$app->halt($httpCode, $message = null, $restCode = null, $format = null);
+```
+  **$httpCode** (Number) - The HTTP code that should be send (eg. 401)  
+  **$message** (Mixed) - [Optional] The data that should be send to the client.  
+  **$restCode** (String/Number) - [Optional] Add a more detailed REST specific error-code.  
+  **$format** (String) - [Optional] The format that in which $message should be send. Currently supported are *JSON* (default) and *RAW*.
+
+  **NOTE:** As can be expected by its name, this method will stop code-execution after sending its data.
+
+* If a route or model wants to send non-failure data (eg. the request results) to the client it should use:
+```php
+$app->success($data, $format = null);
+```
+  **$data** (Mixed) - The data that should be send to the client.  
+  **$format** (String) - [Optional] The format that in which $message should be send. Currently supported are *JSON* (default) and *RAW*.  
+
+  **NOTE:** If the format is JSON, than this method will stop code-execution after sending its data.
+
+* If a route or model wants to terminate code-execution, without reaching the route-functions exitpoint, it should use:
+```php
+$app->stop();
+```
+
+* If a model wants to send failure information to another model, route or the client it should throw an exception:
+```php
+throw new \Exception([
+    string $message = "" [,
+    int $code = 0 [,
+    Exception $previous = NULL
+]]]);
+```
+
+  **NOTE:** This allows other models to either catch the exception acting upon it and to continue execution or to ignore the exception, which will stop code-execution and send a JSON containing the exception data to the client.  
+  Furthermore Extensions should create their own Exception-Classes by deriving from the base php Exception class.
