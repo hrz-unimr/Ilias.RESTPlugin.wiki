@@ -16,7 +16,7 @@ This mainly includes access to the *admin-panel* application and allowing the pl
 ##Detailed Structure
 
 ```php
-<ROOT>
+[ROOT]
  |    // Main plugin directory.
  ├── Customizing\global\plugins\Services\UIComponent\UserInterfaceHook\REST
  │  │   // Contains web-applications that are independent of ILIAS and use
@@ -50,7 +50,7 @@ This mainly includes access to the *admin-panel* application and allowing the pl
  │  │   ├── extensions
  │  │   │   │   // Each extension should be inside its own sub-folder,
  │  │   │   |   // preferably using a unique, descriptive name.
- │  │   │   ├── <Extension-Name>
+ │  │   │   ├── [Extension-Name]
  │  │   │   │   │   // Extension models should go into this folder,
  │  │   │   │   │   // See "Extensions" (Wiki) for details.
  │  │   │   │   │   // In short Models should include all logic.
@@ -63,7 +63,7 @@ This mainly includes access to the *admin-panel* application and allowing the pl
  │  │   │   │   │   // instead of create a REST response, templates should
  │  │   │   │   │   // be places inside this folder and "rendered" using
  │  │   │   │   │   // the Slim-Framework via \Slim\Views.
- │  │   │   │   ├── [views]
+ │  │   │   │   ├── views [OPTIONAL]
  │  │   │   │   │   // A short desciption of the extension (using github
  │  │   │   │   │   // markdown wiki-language)
  │  │   │   │   ├── readme.md
@@ -104,7 +104,7 @@ This mainly includes access to the *admin-panel* application and allowing the pl
  │  │   // Stores all localized strings for the ILIAS-Plugin.
  │  ├── lang
  │  │   │   // Language file for a specific language-CODE.
- │  │   └── ilias_<CODE>.lang
+ │  │   └── ilias_[CODE].lang
  │  │
  │  │   // ILIAS database update files need to be stored here.
  │  ├── sql
@@ -188,7 +188,7 @@ Assuming the ``$app`` variable point an instance of the RESTController, eg. ``$a
 $app->halt($httpCode, $message = null, $restCode = null, $format = null);
 ```
   **$httpCode** (Number) - The HTTP code that should be send (eg. 401)  
-  **$message** (Mixed) - [Optional] The data that should be send to the client.  
+  **$message** (Mixed) - [Optional] The data/message that should be send to the client.  
   **$restCode** (String/Number) - [Optional] Add a more detailed REST specific error-code.  
   **$format** (String) - [Optional] The format that in which $message should be send. Currently supported are *JSON* (default) and *RAW*.
 
