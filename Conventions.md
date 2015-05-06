@@ -1,8 +1,7 @@
 ##PHP Standard Recommendation
 PSR is a specification for defining a coding standard for PHP, similar to RFCs.
 It is an attempt to standardise the way people use PHP in the hope that different
-sets of libraries will work (better) together.  
-In addition this should also improve the source-code readability.
+sets of libraries will work (better) together. In addition this should also improve the source-code readability.
 * Autoloading Standard - [PSR-0](http://www.php-fig.org/psr/psr-0/)
 * Basic Coding Standard - [PSR-1](http://www.php-fig.org/psr/psr-1/)
 * Coding Style Guide - [PSR-2](http://www.php-fig.org/psr/psr-2/)
