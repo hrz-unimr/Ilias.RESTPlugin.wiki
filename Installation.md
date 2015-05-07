@@ -26,7 +26,7 @@ For an *Apache-Server*, a shortcut from *api.example.com/...* to *example.com/re
     <Directory "${ILIAS_DIR}">
       RewriteEngine	on
       RewriteCond %{HTTP_HOST} ^api.example.com [NC]
-      RewriteCond %{REQUEST_URI} !^/Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST/apps/ [NC]
+      RewriteCond %{REQUEST_URI} !^/Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST/ [NC]
       RewriteCond %{REQUEST_URI} !^/restplugin.php [NC]
       RewriteRule ^(.*)$ /restplugin.php/$1 [L]
     </Directory>
