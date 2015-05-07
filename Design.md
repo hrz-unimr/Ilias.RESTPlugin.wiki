@@ -192,8 +192,7 @@ $app->halt($httpCode, $message = null, $restCode = null, $format = null);
   **$restCode** (String/Number) - [Optional] Add a more detailed REST specific error-code.  
   **$format** (String) - [Optional] The format that in which $message should be send. Currently supported are *JSON* (default) and *RAW*.
 
-  **NOTE:** As can be expected by its name, this method will stop code-execution after sending its information-data.  
-  (The information-data should be collected first and only be send once everything is available.)
+  **NOTE:** As can be expected by its name, this method will stop code-execution after sending its information-data. (The information-data should be collected first and only be send once everything is available.)
 
 * If a route or model wants to send non-failure data (eg. the request results) to the client it should use:
 ```php
@@ -202,8 +201,7 @@ $app->success($data, $format = null);
   **$data** (Mixed) - The data that should be send to the client.  
   **$format** (String) - [Optional] The format that in which $message should be send. Currently supported are *JSON* (default) and *RAW*.  
 
-  **NOTE:** Similar to ``halt(...)`` this will also stop further code-execution after sending its data.  
-  (The data should be collected first and only be send once everything is available)
+  **NOTE:** Similar to ``halt(...)`` this will also stop further code-execution after sending its data. (The data should be collected first and only be send once everything is available)
 
 * If a route or model wants to terminate code-execution, without reaching the route-functions exitpoint, it should use:
 ```php
