@@ -205,6 +205,7 @@ $app->success($data, $format = null);
 * If a route or model wants to terminate code-execution, without reaching the route-functions exit-point, it should use:
 ```php
 $app->stop();
+``
 
 * If, for some strange reason, a model or route wants to prevent termination causes by another model using ``$app->stop()``, ``$app->halt()`` or ``$app->success()``, it needs to try-catch the guilty ``Slim\Exception``:
 ```php
