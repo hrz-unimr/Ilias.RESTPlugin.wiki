@@ -169,7 +169,7 @@ The Slim-Framework provides a (global singleton) environment which can be access
 
 The RESTController also inserts some variables into this environment, such as:
 * 'client_id' - ILIAS client-id, given during the setup stage of ILIAS. (Don not confuse with an ILIAS user)
-* app_directory - Full path (on the server) to the RESTController directory inside the plugin directory
+* app_directory - Full path (on the server) to the RESTController directory inside the plugin directory, eg */var/www/ilias/Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST/RESController*
 * When using one of the provided authentification middlewares (REST\\RESTController\\libs\\AuthMiddleware), the following variables will also be available:
   * 'user' - The user that is stored inside the token
   * 'api_key' - The api-key that is stored inside the token
@@ -202,9 +202,18 @@ $app->success($data, $format = null);
 
   **NOTE:** Similar to ``halt(...)`` this will also stop further code-execution after sending its data. (The data should be collected first and only be send once everything is available)
 
-* If a route or model wants to terminate code-execution, without reaching the route-functions exitpoint, it should use:
+* If a route or model wants to terminate code-execution, without reaching the route-functions exit-point, it should use:
 ```php
 $app->stop();
+
+* If, for some strange reason, a model or route wants to prevent termination causes by another model using ``$app->stop()``, ``$app->halt()`` or ``$app->success()``, it needs to try-catch the guilty ``Slim\Exception``:
+```php
+try {
+    // Offending model-call here
+} catch (\Slim\Exception $e) {
+    // Recover here
+}
+]]]);
 ```
 
 * If a model wants to send failure information to another model, route or the client it should throw an exception:
