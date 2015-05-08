@@ -207,7 +207,7 @@ $app->success($data, $format = null);
 $app->stop();
 ```
 
-* If, for some strange reason, a model or route wants to prevent termination causes by another model using ``$app->stop()``, ``$app->halt()`` or ``$app->success()``, it needs to try-catch the guilty ``Slim\Exception``:
+* If, for some strange reason, a model or route wants to prevent termination causes by another model using ``$app->stop()``, ``$app->halt(...)`` or ``$app->success(...)``, it needs to try-catch the guilty ``Slim\Exception``:
 ```php
 try {
     // Offending model-call here
@@ -216,6 +216,8 @@ try {
 }
 ]]]);
 ```
+
+  **NOTE:** This will not stop the data from ``$app->halt(...)`` or ``$app->success(...)`` being send, it only allows code-execution to continue.
 
 * If a model wants to send failure information to another model, route or the client it should throw an exception:
 ```php
