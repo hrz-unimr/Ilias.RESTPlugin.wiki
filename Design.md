@@ -155,13 +155,12 @@ See [Using namespaces: fallback to global function/constant](http://php.net/manu
 
 All routes (files) that are stored using the above folder-structure will be loaded (included) automatically during **run()**, since all routes need to be available in order to match the request-url to the correct route.
 
-Models on the other hand will be loaded "on-demand" using a customized PSR-0 auto-loader, which works as follows:
-* The auto-loader tries to load a class by including the file with the class-name as filename.
-* Any class inside the **\\RESTController\\libs\\** namespace will be searched in the *REST/RESTController/libs/* directory.
-* Any class inside the **\\RESTController\\core\\#** namespace will be searched in the *REST/RESTController/core/#/models/*  directory.
-* Any class inside the **\\RESTController\\extensions\\#** namespace will be searched in the */REST/RESTController/extensions/#/models/* directory.
-* Any class inside the **\\RESTController\\** namespace that is not found by one of the above methods is forwarded to the Slim-Framework auto-loader, but with the **\\RESTController\\** stripped from its namespace.
-* Any class not inside the **\RESTController\** namespace will be loaded using the Slim-Frameworks auto-loader, which basically treats namespaces as folders.
+Models (and all other classes, eg. libs and exceptions) on the other hand will be loaded "on-demand" using a customized PSR-0 auto-loader, which treats namespaces as folders starting with the *.../REST/RESTController* folder as root.
+The first sub-namespace will be dropped, since it is used to separate different applications/libraries from each other.
+Once the auto-loader found the correct folder, it will try to include the file that matches the given class-name, if such a file exists, eg. using ``\RESTController\libs\TokenLib::doSomething();`` will try to include *.../REST/RESTController/libs/TokenLib.php* if the TokenLib class isn't loaded yet.
+
+The auto-loader tries to be smart about loading (core-)extensions and will automatically add a "models" sub-namespace to those classes, eg. ``\RESTController\core\clients`` will get ``\RESTController\core\clients\models``.
+If no file with the correct class-name can be found, the auto-loader will fallback to using the namespace "as-is" without trying to be smart.
 
 You can of course add your own auto-loader using *[spl_autoload_register](http://php.net/manual/en/function.spl-autoload-register.php)*.
 
