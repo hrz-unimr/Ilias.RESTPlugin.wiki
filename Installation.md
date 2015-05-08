@@ -13,7 +13,7 @@ Current release: v.0.7.3-alpha
   *Administration > Plugins > REST (Actions) > Update*  
   *Administration > Plugins > REST (Actions) > Activate*
 
-##Shortcut (Optional)
+##Subdomain-Shortcut (Optional)
 For an *Apache-Server*, a shortcut from *api.example.com/...* to *example.com/restplugin.php/...* can be established using the following setup:
 * Enable *mod_rewrite*:  
   [**Windows**] Uncomment ``LoadModule rewrite_module modules/mod_rewrite.so`` inside the apache config file. (*eg. apache/conf/http.conf*).  
