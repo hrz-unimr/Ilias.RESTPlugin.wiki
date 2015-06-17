@@ -1,13 +1,13 @@
-# Logging
-## Logging into SLIM Log
-### Within Routes 
+## Logging
+### Logging into SLIM Log
+#### Within Routes 
 > $app->log->debug('...');
 
-### Within Models 
+#### Within Models 
 Since every model (should) extend Libs\RESTModel, the following code snippet can be used:
 > self::$app->log->debug('...');
 
-## Logging to ILIAS
-### Only within Models
+### Logging into ILIAS Log
+#### Only within Models
 > global $ilLog;
 > $ilLog->write('...');
