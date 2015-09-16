@@ -21,4 +21,4 @@ Since every model (should) extend Libs\RESTModel, the following code snippet can
     DELETE FROM il_plugin WHERE name='REST';
 
 ## Misc
-* Table names (in ILIAS) should not exceed 22 characters.
+* Database table names (in ILIAS) should not exceed 22 characters.
