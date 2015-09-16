@@ -15,7 +15,10 @@ Since every model (should) extend Libs\RESTModel, the following code snippet can
 
 ## Reset Plugin
 ### 1. SQL: Delete Tables
-    DROP TABLE IF EXISTS ui_uihk_rest_config,ui_uihk_rest_keymap,ui_uihk_rest_keys,ui_uihk_rest_oauth2,ui_uihk_rest_perm;
+    DROP TABLE IF EXISTS ui_uihk_rest_config,ui_uihk_rest_keys,ui_uihk_rest_oauth2,ui_uihk_rest_perm,ui_uihk_rest_key2user,ui_uihk_rest_key2ip;
 
 ### 2. SQL: Reset Plugin Information
     DELETE FROM il_plugin WHERE name='REST';
+
+## Misc
+* Table names (in ILIAS) should not exceed 22 characters.
