@@ -1,5 +1,6 @@
 ### [Home](./)
 ### [Install](Installation)
+### [Information for Administrators](Information for Administrators)
 ### [Extensions](Extensions)
 ### [Design](Design)
 ### [Conventions](Conventions)
