@@ -1,12 +1,10 @@
 ##Installation
-Assume we the current release would be: v.0.7.3-alpha
 
-* Download latest release version to a temporary folder:  
-  ``wget https://github.com/hrz-unimr/Ilias.RESTPlugin/archive/v.0.7.3-alpha.zip``
+* Goto [Releases](https://github.com/hrz-unimr/Ilias.RESTPlugin/releases) and download the latest release to a temporary folder.  
 * Unzip the downloaded zip-file:  
-  ``unzip v.0.7.3.zip``
+  ``unzip vX.Y.Z.zip``
 * Move all extracted files into your ILIAS folder:  
-  ``mv RESTPlugin-v.0.7.3-alpha/* ${ILIAS_DIR}/``
+  ``mv RESTPlugin-v.X.Y.Z/* ${ILIAS_DIR}/``
 * [**Optional**] Create a log-file for the RESTPlugin under:  
   ``${ILIAS_LOG_DIR}/restplugin.log``  
 * Update the database and activate the plugin by logging into ILIAS and navigating to:  
@@ -46,8 +44,6 @@ For an Apache-Server on Ubuntu use the following commands:
   chown -R www-data:www-data ${ILIAS_DIR}/
   chmod -R 755 ${ILIAS_DIR}/
 ````
-* To use the master-branch instead of a release version, just replace all occurances of *v.0.7.3-alpha* and *v.0.7.3* with *master*.
-
 ## Reset of the Plugin
 In case of a major code revision it may become necessary to reinstall the plugin. It should not happen very often and we will indicate it in the release notes if it is necessary.
   
