@@ -13,7 +13,7 @@ An OAuth2 demo showcasing all available methods for gaining a bearer token can b
 
 **Retrieve an OAuth 2.0 Access Token**
 
-    curl -X POST http://localhost/restplugin.php/v1/oauth2/token -d "grant_type=password&api_key=apollon&username=root&password=homer"
+    curl -X POST http://localhost/restplugin.php/v2/oauth2/token -d "grant_type=password&api_key=apollon&username=root&password=homer"
     > {  
     >    "access_token":"<TOKEN>",
     >    "expires_in":1800,
@@ -23,7 +23,7 @@ An OAuth2 demo showcasing all available methods for gaining a bearer token can b
 
 **Use your OAuth 2.0 Access Token**
 
-    curl -H "Authorization: Bearer <TOKEN>" http://localhost/restplugin.php/dev/hello
+    curl -H "Authorization: Bearer <TOKEN>" http://localhost/restplugin.php/v1/docs/route
     > {  
     >    "status":"success",
     >    "msg":"Hello @ 1234567890",
