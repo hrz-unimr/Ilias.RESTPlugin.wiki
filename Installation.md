@@ -1,7 +1,7 @@
-##Installation
+#Installation
 The following text contains a short installation guide and a few tips.
 
-### Linux
+## Linux
 * Go to your ILIAS installation directory:
 ```bash
 cd ${ILIAS_DIR}
@@ -34,10 +34,24 @@ chown www-data:www-data ${ILIAS_LOG_DIR}/restplugin-${ILIAS_CLIENT}.log
   * *Administration > Plugins > REST (Actions) > Update*
   * *Administration > Plugins > REST (Actions) > Activate*
 
-###Subdomain URL:
+##Subdomain URL:
 * *Needs to be updated after refactoring changes*
 
-###Notes
+## Reset of the Plugin
+In case of a major code revision it may become necessary to reinstall the plugin. It should not happen very often and we will indicate it in the release notes if it is necessary.
+  
+### 1. SQL: Delete Tables (<1.4.0)
+    DROP TABLE IF EXISTS ui_uihk_rest_client, ui_uihk_rest_user, ui_uihk_rest_perm, ui_uihk_rest_config, ui_uihk_rest_authcode, ui_uihk_rest_refresh, ui_uihk_rest_challenge, ui_uihk_rest_keys, ui_uihk_rest_oauth2, ui_uihk_rest_key2user, ui_uihk_rest_key2ip;
+
+### 1. SQL: Delete Tables (>=1.4.0)
+    DROP TABLE IF EXISTS ui_uihk_rest_access, ui_uihk_rest_authcode, ui_uihk_rest_client, ui_uihk_rest_config, ui_uihk_rest_perm, ui_uihk_rest_refresh;
+
+
+### 2. SQL: Reset Plugin Information
+    DELETE FROM il_plugin WHERE component_type = 'Services' AND component_name = 'UIComponent' AND slot_id = 'uihk' AND name = 'REST';
+
+
+##Notes
 * The variables *${ILIAS_DIR}* and *${ILIAS_LOG_DIR}* should point to your ILIAS installation
   directory (eg. /var/www/ilias) and the external logging directory set during ILIAS installation
   (eg. /var/log/ilias) respectively, while *${ILIAS_CLIENT}* is the name of the/all ILIAS client(s) using the RESTPlugin.
