@@ -1,0 +1,30 @@
+##Installation
+
+* Open your ILIAS installation directory:
+  * ``cd ${ILIAS_DIR}``
+* From within your ILIAS installation directory, create the plugin folder-structure as required by ILIAS:
+  * ``mkdir -p Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST``
+* Change into the newly created directory tree:
+  * ``cd Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST``
+* Download and extract the latest [Releases](https://github.com/hrz-unimr/Ilias.RESTPlugin/releases) into this directory.
+  * ``wget https://github.com/hrz-unimr/Ilias.RESTPlugin/archive/${RELEASE_VERSION}.zip``
+  * ``unzip ${RELEASE_VERSION}.zip``
+  * ``rm ${RELEASE_VERSION}.zip``
+* [**Optional**] Create a log-file for the RESTPlugin under:  
+  ``${ILIAS_LOG_DIR}/restplugin.log``  
+* Update the database and activate the plugin by logging into ILIAS and navigating to:  
+  * *Administration > Plugins > REST (Actions) > Update*
+  * *Administration > Plugins > REST (Actions) > Activate*
+
+##Subdomain URL:
+* <Needs to be updated>
+
+##Notes
+* The variables *${ILIAS_DIR}* and *${ILIAS_LOG_DIR}* should point to your ILIAS installation
+  directory (eg. /var/www/ilias) and the external logging directory set during ILIAS installation
+  (eg. /var/log/ilias) respectively.
+* On a unix-like operating-systems make sure the ILIAS and the plugin directory is readable and the log-file is writeable by the webserver, eg.:
+````
+  chown -R www-data:www-data ${ILIAS_DIR}/
+  chmod -R 755 ${ILIAS_LOG_DIR}/
+````
