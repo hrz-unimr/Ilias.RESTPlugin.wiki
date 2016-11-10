@@ -20,6 +20,10 @@ wget https://github.com/hrz-unimr/Ilias.RESTPlugin/archive/${RELEASE_VERSION}.zi
 unzip ${RELEASE_VERSION}.zip
 rm ${RELEASE_VERSION}.zip
 ```
+* [**Optional**] Delete the tools directory on production servers
+```bash
+rm -rf tools/
+```
 * Make sure this directory is readable by the webserver (eg. owned by **www-data**)
 ```bash
 chown -R www-data:www-data .
