@@ -1,10 +1,12 @@
 ##Installation
+The following text contains a short installation guide and a few tips.
 
-* Open your ILIAS installation directory:
+### Linux
+* Go to your ILIAS installation directory:
 ```bash
 cd ${ILIAS_DIR}
 ```
-* From within your ILIAS installation directory, create the plugin folder-structure as required by ILIAS:
+* Create the plugin directory-structure as required by ILIAS:
 ```bash
 mkdir -p Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST
 ```
@@ -18,6 +20,10 @@ wget https://github.com/hrz-unimr/Ilias.RESTPlugin/archive/${RELEASE_VERSION}.zi
 unzip ${RELEASE_VERSION}.zip
 rm ${RELEASE_VERSION}.zip
 ```
+* Make sure this directory is readable by the webserver (eg. owned by **www-data**)
+```bash
+chown -R www-data:www-data .
+```
 * [**Optional**] Create a writeable log-file for the RESTPlugin:
 ```bash
 touch ${ILIAS_LOG_DIR}/restplugin-${ILIAS_CLIENT}.log
@@ -28,10 +34,10 @@ chown www-data:www-data ${ILIAS_LOG_DIR}/restplugin-${ILIAS_CLIENT}.log
   * *Administration > Plugins > REST (Actions) > Update*
   * *Administration > Plugins > REST (Actions) > Activate*
 
-##Subdomain URL:
+###Subdomain URL:
 * *Needs to be updated after refactoring changes*
 
-##Notes
+###Notes
 * The variables *${ILIAS_DIR}* and *${ILIAS_LOG_DIR}* should point to your ILIAS installation
   directory (eg. /var/www/ilias) and the external logging directory set during ILIAS installation
   (eg. /var/log/ilias) respectively, while *${ILIAS_CLIENT}* is the name of the/all ILIAS client(s) using the RESTPlugin.
