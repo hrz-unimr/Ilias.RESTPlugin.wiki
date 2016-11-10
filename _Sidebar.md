@@ -4,5 +4,4 @@
 ### [Design](Design)
 ### [Conventions](Conventions)
 ### [OAuth2](OAuth2)
-### [Development](Development)
 ### [Contributors](Contributors)
