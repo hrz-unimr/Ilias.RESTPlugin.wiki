@@ -43,10 +43,14 @@ This mainly includes access to the *admin-panel* application and allowing the pl
   │   ├── dev
   │   │   // Contains the IPython shell that can be used to access
   │   │   // ILIAS directly.
-  │   ├── ilias-shell
+  │   ├── shell
   │   │   // Demo-application that showcases how to implement all OAuth2
   |   |   // authentification methods .
-  │   └── oauth2demo
+  │   ├── oauth2demo
+  |   |   // Unit-Testing for the restplugin
+  │   ├── codeception
+  │   │   // A minimal RESTClient test application writen in php using httpfull
+  │   └── RESTClient
   │
   │   // Contains the main REST logic. Handles all routes, models and
   │   // optionally views.
@@ -85,16 +89,20 @@ This mainly includes access to the *admin-panel* application and allowing the pl
   │   ├── core
   │   │   └── ...
   │   |
+  │   │   // This folder contains Active-Record like abstractions of all
+  │   │   // RESTPlugin tables with a few additional model-driven additions.
+  │   ├── database
   │   │   // Common code shared by all (core) extensions. This includes
   │   │   // stuff like token generation, authentification and unified
   │   │   // response- and request code, ILIAS integration via Login
   │   │   // and SOAP.
   │   ├── libs
-  │   │   // Integrated (and slightly modified) Slim-Framework
+  │   │   // Integrated Slim-Framework (now completely unmodified)
   │   ├── Slim
   │   │   // Slim-Framework application that manages all routes, enables
   │   │   // debugging and provides views, etc.
-  │   └── app.php
+  │   │   // NOTE: This was formally named app.php
+  │   └── RESTController.php
   │
   │   // Contains the ILIAS-Plugin's classes.
   │   // (required by ILIAS plugin infastructure)
@@ -117,15 +125,22 @@ This mainly includes access to the *admin-panel* application and allowing the pl
   │   │   // This will be executed when installing/upgrading the plugin.
   │   └── dbupdate.php
   │
+  │   // List of files to be ignore by git and thus will not be part of 
+  |   // version-control.
+  ├── .gitignore
   │   // Used by ILIAS to detect plugin data such as version, name and
   │   // ILIAS version requirements.
   ├── plugin.php
-  │
   │   // Starting point for all REST calls. Any call to this file should
   │   // start the RESTController, Initialize ILIAS, detect and process
   │   // the given route, eg. "example.com/restplugin.php/routes".
-  │   // NOTE: This was formally restplugin.php!
-  └── api.php
+  │   // NOTE: This was formally named restplugin.php
+  ├── api.php
+  │   // This plugin adheres to GNU GENERAL PUBLIC LICENSE 3.0,
+  │   // which was taken in accordance with ILIAS license.
+  ├── LICENSE
+  │   // Minimal project description
+  └── README.md
 ```
 
 ### Namespaces
