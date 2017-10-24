@@ -1,4 +1,4 @@
-##PHP Standard Recommendation
+## PHP Standard Recommendation
 PSR is a specification for defining a coding standard for PHP, similar to RFCs.
 It is an attempt to standardise the way people use PHP in the hope that different
 sets of libraries will work (better) together. In addition this should also improve the source-code readability.
@@ -8,7 +8,7 @@ sets of libraries will work (better) together. In addition this should also impr
 * Logger Interface - [PSR-3](http://www.php-fig.org/psr/psr-3/)
 * Autoloader - [PSR-4](http://www.php-fig.org/psr/psr-4/)
 
-##(PHP) Design Patterns and Tips
+## (PHP) Design Patterns and Tips
 The following websites give some php-specific design tips for new as well as seasoned PHP-Developers.
 Furthermore they provided tips on how to avoid common pitfalls when building (bigger) php applications.
 * Comprehensive "best-practice" reference for PHP  
@@ -20,7 +20,7 @@ Furthermore they provided tips on how to avoid common pitfalls when building (bi
 * Model-View-Controller Design in PHP  
   http://tutorials.lemme.at/mvc-mit-php/ [German]
 
-##Code smells
+## Code smells
 A code smell is a surface indication that usually corresponds to a deeper problem in the system. A code smell is by definition something that's quick to spot - or *sniffable*, but code smells don't always indicate a problem.
 The links below can be used as reference to look for bad design inside your code.
 * General code smell overview  
