@@ -28,31 +28,35 @@ The following text contains a short installation guide and a few tips.
 In case of a major code revision it may become necessary to reinstall the plugin. It should not happen very often and we will indicate it in the release notes if it is necessary.
   
 ### 1. SQL: Delete Tables (<1.4.0)
+
 ```sql
 DROP TABLE IF EXISTS ui_uihk_rest_client, ui_uihk_rest_user, ui_uihk_rest_perm, ui_uihk_rest_config, ui_uihk_rest_authcode, ui_uihk_rest_refresh, ui_uihk_rest_challenge, ui_uihk_rest_keys, ui_uihk_rest_oauth2, ui_uihk_rest_key2user, ui_uihk_rest_key2ip;
 ```
 
 ### 1. SQL: Delete Tables (>=1.4.0)
+
 ```sql
 DROP TABLE IF EXISTS ui_uihk_rest_access, ui_uihk_rest_authcode, ui_uihk_rest_client, ui_uihk_rest_config, ui_uihk_rest_perm, ui_uihk_rest_refresh;
 ```
 
 ### 2. Reset ILIAS Plugin Information
+
 ```sql
 DELETE FROM il_plugin WHERE component_type = 'Services' AND component_name = 'UIComponent' AND slot_id = 'uihk' AND name = 'REST';
 ```
 
 ### 3. Completely Remove Plugin Code
+
 ```bash
 rm -rf ${ILIAS_DIR}/Customizing/global/plugins/Services/UIComponent/UserInterfaceHook/REST
 ```
 
 ## Notes
+
 * The variables *${ILIAS_DIR}* and *${ILIAS_LOG_DIR}* should point to your ILIAS installation
   directory (eg. /var/www/ilias) and the external logging directory set during ILIAS installation
   (eg. /var/log/ilias) respectively, while *${ILIAS_CLIENT}* is the name of the/all ILIAS client(s) using the RESTPlugin.
-* On a unix-like operating-systems make sure the ILIAS and the plugin directory is readable and the log-file is writeable by the webserver, eg.:
-````
-  chown -R www-data:www-data ${ILIAS_DIR}/
-  chmod -R 755 ${ILIAS_LOG_DIR}/
-````
+* On a unix-like operating-systems make sure the ILIAS and the plugin directory is readable and the log-file is writeable by the webserver, eg.:  
+  `chown -R www-data:www-data ${ILIAS_DIR}/`  
+  `chmod -R 755 ${ILIAS_LOG_DIR}/`
+* While the introduction of the new `whoops!` error-handler with ILIAS 5.1 is really awesome, it is currently causing issues with the way the REST-Plugin wants to forward any error to the endpoint as valid JSON. For this reason it is best to ensure error-reporting does not enable any `E_NOTICE`, `E_WARNING` and most importantly `E_STRICT` error. Otherwise routes may fail because a notice or warning was generated!
