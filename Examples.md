@@ -8,7 +8,7 @@ curl -X GET http://localhost/Customizing/global/plugins/Services/UIComponent/Use
 
 ### OAuth2 Flows
 
-Examples for all supported OAuth2 flows are implemented in the [OAuth2 Demo](https://github.com/hrz-unimr/Ilias.RESTPlugin/tree/master/tools/oauth2demo) or the never [RESTDemo](https://github.com/hrz-unimr/Ilias.RESTPlugin/tree/master/tools/RESTDemo) located under tools.
+Examples for all supported OAuth2 flows are implemented in the [OAuth2 Demo](https://github.com/hrz-unimr/Ilias.RESTPlugin/tree/master/tools/oauth2demo) located under tools.
 
 ### Using Routes
 
