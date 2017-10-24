@@ -1,5 +1,6 @@
 ### [Home](./)
 ### [Installation](Installation)
+### [Examples](Examples)
 ### [Extensions](Extensions)
 ### [Design](Design)
 ### [Conventions](Conventions)
