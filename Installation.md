@@ -1,4 +1,4 @@
-#Installation
+# Installation
 The following text contains a short installation guide and a few tips.
 
 ## Linux
