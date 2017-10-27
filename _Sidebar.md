@@ -1,6 +1,6 @@
 ### [Home](./)
 ### [Installation](Installation)
-### [Introduction](Introduction-(Ger))
+### [Introduction (German)](Introduction)
 ### [Examples](Examples)
 ### [Extensions](Extensions)
 ### [Design](Design)
