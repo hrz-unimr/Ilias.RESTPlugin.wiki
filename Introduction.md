@@ -138,3 +138,11 @@ Auf diese Weise wird ein *Access-Token* erzeugt das man in der Regel für mehrer
 ```
 
 In diesem Fall muss ein neues *Access-Token* erzeugt und die fehlgeschlagene Operation wiederholt werden. Weitere nützliche Informationen zum oAuth2-Standard und seinen Workflows lassen sich im [RFC 6749](https://tools.ietf.org/html/rfc6749) nachschlagen.
+
+---
+
+<a id="foot-1">[1]</a> Im oAuth2-RFC als *Client-ID* bezeichnet. Wegen einer Namenskollision mit ILIAS *client_id* werden diese im RESTPlugin-Kontext jedoch als API-Key bezeichnet.
+
+<a id="foot-2">[2]</a> Diese Beschreibung bezieht sich auf den personalisierten Zugriff mittels "*Resource-Owner Password Credentials Workflow*", für reine System-Account bietet sich eher der "*Client Credentials Workflow*" an.
+
+<a id="foot-3">[2]</a> Parameter die im Request-Body übergeben werden müssen für **Content-Type** '*application/xml*' mit `<?xml ...>`-Deklaration und genau einem Wurzelelement übergeben werden.
